@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use SmileCore\Database\Orm\Model;
+
+/**
+ * Model hasil `smile make:model`.
+ *
+ * Nama tabel default: `{{TABLE}}` (turunan nama kelas). Isi $fillable dengan kolom yang
+ * boleh diisi massal dan $casts dengan tipe kolomnya.
+ */
+final class {{CLASS}} extends Model
+{
+    /**
+     * Kolom yang boleh diisi lewat mass assignment.
+     *
+     * @var list<string>
+     */
+    protected array $fillable = [];
+
+    /**
+     * @var array<string, string>
+     */
+    protected array $casts = [];
+}

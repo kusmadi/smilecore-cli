@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Jobs;
+
+use SmileCore\Queue\QueueableJob;
+
+/**
+ * Job antrean. Simpan data sederhana sebagai properti; worker akan memanggil handle().
+ *
+ * Jalankan dengan driver database:
+ *   php smile migrate
+ *   php smile queue:work
+ */
+final class {{CLASS}} extends QueueableJob
+{
+    public function __construct(private readonly string $message = '')
+    {
+    }
+
+    public function handle(): void
+    {
+        // TODO: tulis pekerjaan di sini.
+    }
+}

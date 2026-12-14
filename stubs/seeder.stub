@@ -1,0 +1,15 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Database\Seeders;
+
+use SmileCore\Database\Seeder\Seeder;
+
+final class {{CLASS}} extends Seeder
+{
+    public function run(): void
+    {
+        // Isi data awal di sini.
+    }
+}

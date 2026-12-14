@@ -1,0 +1,32 @@
+{
+    "name": "smilecore/cli",
+    "description": "SmileCore command line interface: the `smile` binary.",
+    "type": "library",
+    "license": "MIT",
+    "version": "1.0.0-rc",
+    "require": {
+        "php": ">=8.4.1",
+        "smilecore/auth": "1.0.0-rc",
+        "smilecore/smile": "1.0.0-rc",
+        "smilecore/framework": "1.0.0-rc",
+        "smilecore/landing-studio": "1.0.0-rc",
+        "smilecore/ui-generator": "1.0.0-rc",
+        "symfony/console": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "SmileCore\\Cli\\": "src/"
+        }
+    },
+    "bin": [
+        "bin/smile"
+    ],
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

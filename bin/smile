@@ -1,0 +1,34 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * SmileCore CLI entrypoint.
+ *
+ * Works from the monorepo (repo/vendor/autoload.php) and when installed as a Composer
+ * dependency (vendor/autoload.php).
+ */
+$autoloadCandidates = [
+    __DIR__ . '/../../../autoload.php',   // vendor/smilecore/cli/bin → vendor/autoload.php
+    __DIR__ . '/../../../vendor/autoload.php', // monorepo: packages/cli/bin → vendor/autoload.php
+    __DIR__ . '/../vendor/autoload.php',  // standalone checkout of the package
+];
+
+$autoloadFound = false;
+
+foreach ($autoloadCandidates as $candidate) {
+    if (is_file($candidate)) {
+        require $candidate;
+        $autoloadFound = true;
+        break;
+    }
+}
+
+if (!$autoloadFound) {
+    fwrite(STDERR, "SmileCore CLI: vendor/autoload.php tidak ditemukan. Jalankan `composer install`.\n");
+    exit(8);
+}
+
+$application = new SmileCore\Cli\Application();
+$application->run();

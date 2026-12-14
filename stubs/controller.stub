@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controllers;
+
+use Psr\Http\Message\ResponseInterface;
+use SmileCore\Http\Response;
+
+/**
+ * Controller hasil `smile make:controller`.
+ *
+ * Ganti body index() dengan view atau service sesuai kebutuhan, lalu daftarkan route-nya.
+ */
+final class {{CLASS}}
+{
+    public function index(): ResponseInterface
+    {
+        return Response::html('<h1>{{LABEL}}</h1>');
+    }
+}

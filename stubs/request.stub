@@ -1,0 +1,32 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Requests;
+
+/**
+ * Aturan validasi untuk input {{LABEL}}.
+ *
+ * Format aturan: 'required|string|max:150'. Framework belum punya validator otomatis,
+ * jadi aturan ini dipakai eksplisit dari service/controller.
+ */
+final class {{CLASS}}
+{
+    /**
+     * @return array<string, string>
+     */
+    public function rules(): array
+    {
+        return [
+            // 'name' => 'required|string|max:150',
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [];
+    }
+}
