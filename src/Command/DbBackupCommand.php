@@ -22,6 +22,7 @@ final class DbBackupCommand extends ProjectCommand
         $this->addOption('output', null, InputOption::VALUE_REQUIRED, 'Path file backup (default: storage/backups/<database>-<waktu>.sql)');
         $this->addOption('mysqldump', null, InputOption::VALUE_REQUIRED, 'Binary mysqldump', 'mysqldump');
         $this->addOption('force', null, InputOption::VALUE_NONE, 'Timpa file backup yang sudah ada');
+        $this->addOption('keep', null, InputOption::VALUE_REQUIRED, 'Simpan hanya N backup terbaru <database>-*.sql di direktori output');
         $this->setHelp(<<<'HELP'
 Membuat backup logis database default ke satu file SQL. Password dikirim lewat
 environment MYSQL_PWD, bukan argumen, agar tidak terlihat di daftar proses.
@@ -30,6 +31,7 @@ Contoh:
   php smile db:backup
   php smile db:backup --output=storage/backups/malam-ini.sql
   php smile db:backup --mysqldump=/usr/bin/mysqldump
+  php smile db:backup --keep=14
 
 Restore (buat database tujuan lebih dulu; dump tidak memuat CREATE DATABASE):
   mysql --host=127.0.0.1 --user=USER -p DATABASE < file.sql
@@ -42,6 +44,19 @@ HELP);
 
         if ($basePath === null) {
             return ExitCode::CONFIG;
+        }
+
+        $keepOption = $input->getOption('keep');
+        $keep = null;
+
+        if ($keepOption !== null) {
+            if ((!is_string($keepOption) && !is_int($keepOption)) || preg_match('/^[1-9][0-9]*$/', (string) $keepOption) !== 1) {
+                $this->error($output, 'Opsi --keep harus bilangan bulat >= 1.');
+
+                return ExitCode::USAGE;
+            }
+
+            $keep = (int) $keepOption;
         }
 
         try {
@@ -129,6 +144,11 @@ HELP);
         $output->writeln(sprintf('Backup ditulis: %s (%s)', $relative, $this->formatBytes($bytes)));
         $output->writeln('Restore (database harus sudah ada): mysql --host=HOST --user=USER -p DATABASE < ' . $relative);
 
+        if ($keep !== null) {
+            $removed = $this->pruneBackups($directory, $database, $keep);
+            $output->writeln(sprintf('Retensi backup: %d file lama dihapus (menyimpan %d terbaru).', $removed, $keep));
+        }
+
         return ExitCode::SUCCESS;
     }
 
@@ -188,6 +208,43 @@ HELP);
         $exitCode = proc_close($process);
 
         return [$exitCode, $stderr];
+    }
+
+    private function pruneBackups(string $directory, string $database, int $keep): int
+    {
+        $prefix = $database . '-';
+        /** @var list<array{path: string, mtime: int, name: string}> $files */
+        $files = [];
+
+        foreach (scandir($directory) ?: [] as $entry) {
+            if (!str_starts_with($entry, $prefix) || !str_ends_with($entry, '.sql')) {
+                continue;
+            }
+
+            $path = $directory . '/' . $entry;
+
+            if (!is_file($path) || is_link($path)) {
+                continue;
+            }
+
+            $files[] = [
+                'path' => $path,
+                'mtime' => filemtime($path) ?: 0,
+                'name' => $entry,
+            ];
+        }
+
+        usort($files, static fn (array $a, array $b): int => ($b['mtime'] <=> $a['mtime']) ?: strcmp($b['name'], $a['name']));
+
+        $removed = 0;
+
+        foreach (array_slice($files, $keep) as $old) {
+            if (@unlink($old['path'])) {
+                $removed++;
+            }
+        }
+
+        return $removed;
     }
 
     private function targetPath(string $basePath, mixed $output, string $database): string

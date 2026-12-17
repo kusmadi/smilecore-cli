@@ -24,6 +24,7 @@ use SmileCore\Cli\Command\LandingPreviewCommand;
 use SmileCore\Cli\Command\LandingPublishCommand;
 use SmileCore\Cli\Command\LandingRollbackCommand;
 use SmileCore\Cli\Command\LandingVersionsCommand;
+use SmileCore\Cli\Command\LogRotateCommand;
 use SmileCore\Cli\Command\MailTestCommand;
 use SmileCore\Cli\Command\MakeAdminCommand;
 use SmileCore\Cli\Command\MakeControllerCommand;
@@ -80,6 +81,7 @@ final class Application extends SymfonyApplication
             new CacheClearCommand(),
             new ConfigCacheCommand(),
             new ConfigClearCommand(),
+            new LogRotateCommand(),
             new BenchmarkCommand(),
             new MakeRoleCommand(),
             new MakePermissionCommand(),
