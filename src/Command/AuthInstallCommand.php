@@ -22,11 +22,13 @@ final class AuthInstallCommand extends ProjectCommand
         $this
             ->addOption('preset', null, InputOption::VALUE_REQUIRED, 'minimal|standard|full (full mengaktifkan registrasi)')
             ->addOption('features', null, InputOption::VALUE_REQUIRED, 'Daftar fitur dipisah koma: ' . implode(',', self::FEATURES))
+            ->addOption('ui', null, InputOption::VALUE_NONE, 'Tambahkan halaman auth Svelte 5 + client API di resources/js/auth')
             ->setHelp(<<<'HELP'
 Contoh:
   php smile auth:install
   php smile auth:install --preset=standard
   php smile auth:install --features=login,logout,reset,rbac,registration
+  php smile auth:install --ui
 
 Installer menulis migration, config/auth.php, routes/auth.php, app/Models/User.php,
 view auth, mendaftarkan AuthServiceProvider, dan menambahkan routes/auth.php ke
@@ -89,8 +91,10 @@ HELP);
             return ExitCode::USAGE;
         }
 
+        $ui = $input->getOption('ui') === true;
+
         try {
-            $result = (new AuthInstaller($basePath))->install($registration);
+            $result = (new AuthInstaller($basePath))->install($registration, $ui);
         } catch (SmileException $exception) {
             $this->error($output, $exception->getMessage());
 
@@ -115,6 +119,13 @@ HELP);
         $output->writeln('  php smile make:role Admin --system');
         $output->writeln('  php smile make:permission students.create');
         $output->writeln('  php smile role:grant Admin students.create');
+
+        if ($ui) {
+            $output->writeln('');
+            $output->writeln('UI Svelte ditulis ke resources/js/auth. Bangun dengan:');
+            $output->writeln('  cd resources/js/auth && npm install && npm run build');
+            $output->writeln('Lalu buka /auth (link /assets/aurora/aurora.css diambil dari tema Aurora).');
+        }
 
         return ExitCode::SUCCESS;
     }
