@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 namespace App\Requests;
 
+use SmileCore\Validation\FormRequest;
+
 /**
  * Aturan validasi untuk input {{LABEL}}.
  *
- * Format aturan: 'required|string|max:150'. Framework belum punya validator otomatis,
- * jadi aturan ini dipakai eksplisit dari service/controller.
+ * Format aturan: 'required|string|max:150'. Panggil validate($data) dari controller
+ * atau service untuk mendapatkan field yang lolos validasi.
  */
-final class {{CLASS}}
+final class {{CLASS}} extends FormRequest
 {
     /**
      * @return array<string, string>

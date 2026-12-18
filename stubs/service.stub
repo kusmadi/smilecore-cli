@@ -1,0 +1,14 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+/**
+ * Logika bisnis {{LABEL}}.
+ *
+ * Validasi input dapat memakai kelas di app/Requests atau SmileCore\Validation\Validator.
+ */
+final class {{CLASS}}
+{
+}

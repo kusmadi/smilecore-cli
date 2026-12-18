@@ -42,8 +42,9 @@ Contoh:
   php smile make:request StoreStudent          → app/Requests/StoreStudentRequest.php
   php smile make:request StoreStudentRequest   → nama yang sama, tanpa suffix ganda
 
-Kelas berisi rules() dan messages(). Framework belum punya validator otomatis,
-jadi aturan dipakai eksplisit dari service/controller.
+Kelas memperluas SmileCore\Validation\FormRequest dan berisi rules() serta messages().
+Panggil $request->validate($data) dari controller atau service; input tidak valid
+melempar SmileCore\Validation\ValidationException (HTTP 422).
 HELP;
     }
 
@@ -54,6 +55,9 @@ HELP;
 
     protected function hints(string $class): array
     {
-        return ['Isi rules() dengan aturan seperti \'name\' => \'required|string|max:150\'.'];
+        return [
+            'Isi rules() dengan aturan seperti \'name\' => \'required|string|max:150\'.',
+            'Panggil validate($data) di controller/service untuk memvalidasi input.',
+        ];
     }
 }

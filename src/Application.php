@@ -40,6 +40,7 @@ use SmileCore\Cli\Command\MakePermissionCommand;
 use SmileCore\Cli\Command\MakeRequestCommand;
 use SmileCore\Cli\Command\MakeRoleCommand;
 use SmileCore\Cli\Command\MakeSeederCommand;
+use SmileCore\Cli\Command\MakeServiceCommand;
 use SmileCore\Cli\Command\MigrateCommand;
 use SmileCore\Cli\Command\MigrateRollbackCommand;
 use SmileCore\Cli\Command\MigrateStatusCommand;
@@ -50,8 +51,20 @@ use SmileCore\Cli\Command\QueueRetryCommand;
 use SmileCore\Cli\Command\QueueWorkCommand;
 use SmileCore\Cli\Command\RoleAssignCommand;
 use SmileCore\Cli\Command\RoleGrantCommand;
+use SmileCore\Cli\Command\RouteCacheCommand;
+use SmileCore\Cli\Command\RouteClearCommand;
 use SmileCore\Cli\Command\RouteListCommand;
+use SmileCore\Cli\Command\ScheduleRunCommand;
 use SmileCore\Cli\Command\ServeCommand;
+use SmileCore\Cli\Command\StorageLinkCommand;
+use SmileCore\Cli\Command\ThemeCurrentCommand;
+use SmileCore\Cli\Command\ThemeCustomizeCommand;
+use SmileCore\Cli\Command\ThemeInstallCommand;
+use SmileCore\Cli\Command\ThemeListCommand;
+use SmileCore\Cli\Command\ThemePreviewCommand;
+use SmileCore\Cli\Command\ThemeRemoveCommand;
+use SmileCore\Cli\Command\ThemeUpdateCommand;
+use SmileCore\Cli\Command\ThemeUseCommand;
 use SmileCore\Cli\Command\TwoFactorResetCommand;
 use SmileCore\Cli\Command\UserRolesCommand;
 use SmileCore\Cli\Command\VersionCommand;
@@ -75,6 +88,17 @@ final class Application extends SymfonyApplication
             new DoctorCommand(),
             new NewCommand(),
             new RouteListCommand(),
+            new RouteCacheCommand(),
+            new RouteClearCommand(),
+            new StorageLinkCommand(),
+            new ThemeListCommand(),
+            new ThemeCurrentCommand(),
+            new ThemeInstallCommand(),
+            new ThemeUseCommand(),
+            new ThemeUpdateCommand(),
+            new ThemeRemoveCommand(),
+            new ThemeCustomizeCommand(),
+            new ThemePreviewCommand(),
             new ServeCommand(),
             new BakeCommand(),
             new AuthInstallCommand(),
@@ -95,12 +119,14 @@ final class Application extends SymfonyApplication
             new MakeMigrationCommand(),
             new MakeSeederCommand(),
             new MakeFactoryCommand(),
+            new MakeServiceCommand(),
             new MakeAdminCommand(),
             new MakeDashboardCommand(),
             new MakeJobCommand(),
             new QueueWorkCommand(),
             new QueueFailedCommand(),
             new QueueRetryCommand(),
+            new ScheduleRunCommand(),
             new ApiDocsCommand(),
             new ApiTokenCommand(),
             new ApiTokenListCommand(),
