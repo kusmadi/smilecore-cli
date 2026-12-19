@@ -1,9 +1,26 @@
 {
     "name": "smilecore/cli",
-    "description": "SmileCore command line interface: the `smile` binary.",
+    "description": "SmileCore command-line interface: generators, migrations, diagnostics, and operations via the smile binary.",
     "type": "library",
     "license": "MIT",
     "version": "1.0.0-rc",
+    "homepage": "https://github.com/kusmadi/SmileCore",
+    "support": {
+        "issues": "https://github.com/kusmadi/SmileCore/issues",
+        "source": "https://github.com/kusmadi/SmileCore"
+    },
+    "keywords": [
+        "php",
+        "cli",
+        "framework",
+        "code-generator",
+        "scaffolding"
+    ],
+    "authors": [
+        {
+            "name": "SmileCodes Teknologi Indonesia"
+        }
+    ],
     "require": {
         "php": ">=8.4.1",
         "smilecore/auth": "1.0.0-rc",
