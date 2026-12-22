@@ -18,7 +18,19 @@ $root = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
 $uri = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
 $file = $root === false ? false : realpath($root . rawurldecode($uri));
 
-if ($file !== false && is_file($file) && str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
+$relative = $file !== false && str_starts_with($file, $root . DIRECTORY_SEPARATOR)
+    ? substr($file, strlen($root) + 1)
+    : '';
+$hidden = false;
+foreach (explode('/', str_replace('\\', '/', $relative)) as $segment) {
+    // Jangan sajikan dotfile (mis. .htaccess, .env), kecuali /.well-known.
+    if ($segment !== '' && $segment[0] === '.' && $segment !== '.well-known') {
+        $hidden = true;
+        break;
+    }
+}
+
+if ($file !== false && !$hidden && is_file($file) && str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
     /** @var array<string, string> $types */
     $types = [
         'css' => 'text/css; charset=UTF-8',
