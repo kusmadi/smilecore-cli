@@ -14,6 +14,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
 header('Pragma: no-cache');
 header('Expires: 0');
 header('X-Content-Type-Options: nosniff');
+header_remove('X-Powered-By');
 
 $root = realpath((string) ($_SERVER['DOCUMENT_ROOT'] ?? ''));
 $uri = (string) parse_url((string) ($_SERVER['REQUEST_URI'] ?? '/'), PHP_URL_PATH);
