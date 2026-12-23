@@ -3,7 +3,7 @@
     "description": "SmileCore command-line interface: generators, migrations, diagnostics, and operations via the smile binary.",
     "type": "library",
     "license": "MIT",
-    "version": "1.0.0-rc2",
+    "version": "1.0.0-rc3",
     "homepage": "https://github.com/kusmadi/SmileCore",
     "support": {
         "issues": "https://github.com/kusmadi/SmileCore/issues",
@@ -23,11 +23,11 @@
     ],
     "require": {
         "php": ">=8.4.1",
-        "smilecore/auth": "1.0.0-rc2",
-        "smilecore/smile": "1.0.0-rc2",
-        "smilecore/framework": "1.0.0-rc2",
-        "smilecore/landing-studio": "1.0.0-rc2",
-        "smilecore/ui-generator": "1.0.0-rc2",
+        "smilecore/auth": "1.0.0-rc3",
+        "smilecore/smile": "1.0.0-rc3",
+        "smilecore/framework": "1.0.0-rc3",
+        "smilecore/landing-studio": "1.0.0-rc3",
+        "smilecore/ui-generator": "1.0.0-rc3",
         "symfony/console": "^7.0"
     },
     "autoload": {
